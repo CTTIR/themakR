@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it as below.
 type: software
-title: 'themakR: Shared pkgdown theme for the CTTIR package suite'
+title: 'themakR: pkgdown Theme for the CTTIR Package Suite'
 version: 0.2.0
 doi: 10.5281/zenodo.21889968
 date-released: '2026-11-10'
 authors:
 - family-names: Heller
-  given-names: Raban
+  given-names: R.
 repository-code: https://github.com/CTTIR/themakR
 license: MIT
 identifiers:

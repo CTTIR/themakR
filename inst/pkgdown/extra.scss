@@ -94,6 +94,15 @@ html, body { scroll-padding-top: var(--themakr-navbar-offset); }
   :root { --themakr-navbar-offset: 80px; }
 }
 
+// On the narrowest screens a long package name, the version label and the
+// menu button do not fit on one row; the bar would wrap and cover the page
+// heading. The version label gives way there.
+@media (max-width: 359.98px) {
+  .navbar .nav-text {
+    display: none;
+  }
+}
+
 // Active nav item picks up the accent, kept as a quiet tint rather than a fill.
 .nav-item.active .nav-link {
   color: var(--bs-primary);
@@ -119,6 +128,29 @@ body pre {
   background-color: #2b2b2b;
 }
 
+// The highlight themes are drawn for their own backgrounds (github-light on
+// #ffffff, github-dark on #24292e). On the code surfaces above, four of their
+// token colours fall below the 4.5:1 contrast minimum for text (W3C, Web
+// Content Accessibility Guidelines 2.1, 2018, success criterion 1.4.3,
+// https://www.w3.org/TR/WCAG21/#contrast-minimum): comments, which also
+// carry the printed output of examples (3.97:1 light, 2.94:1 dark), keywords
+// (3.77:1), variables (2.87:1) and alerts (2.59:1). Each is restated in the
+// same hue, mixed towards black (light) or white (dark) until it reaches
+// 4.6:1. The light restatements are scoped to light mode, so they cannot
+// reach a dark highlight theme that leaves one of these tokens undefined;
+// the scope also outranks the light theme's selectors, as `body` does for
+// the dark ones.
+html:not([data-bs-theme="dark"]) pre code {
+  span.an, span.co, span.cv, span.do, span.in, span.re { color: #5f6870; }
+  span.at, span.bu, span.cf, span.dt, span.ex, span.kw, span.pp { color: #bd3340; }
+  span.va { color: #ad4a07; }
+  span.al, span.er, span.wa { color: #b53c3c; }
+}
+
+[data-bs-theme="dark"] body pre code {
+  span.an, span.co, span.cv, span.do, span.in, span.re { color: #8e959c; }
+}
+
 // Inline code: body-coloured text on the alt background; matches code blocks.
 :not(pre) > code {
   color: var(--bs-body-color);
@@ -129,6 +161,12 @@ body pre {
 
 [data-bs-theme="dark"] :not(pre) > code {
   background-color: #2b2b2b;
+}
+
+// The rule above has the same specificity as pkgdown's `a > code` and lands
+// later in the bundle, so restate it: linked inline code keeps the link colour.
+a > code {
+  color: inherit;
 }
 
 // ---------------------------------------------------------------------------
@@ -177,5 +215,12 @@ blockquote {
 // The standard pkgdown logo is the named v5 hex beside the page heading.
 // Keep the same README artwork for repository hosts without duplicating it.
 .page-header h1 picture.cttir-readme-logo {
+  display: none;
+}
+
+// Vignettes carry the same hex in a block of their own for standalone
+// html_vignette output, which does not inherit this template. On a page whose
+// heading already shows pkgdown's logo, that block would repeat it.
+.page-header:has(img.logo) ~ .cttir-vignette-logo {
   display: none;
 }

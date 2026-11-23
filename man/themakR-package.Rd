@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-Provides a custom 'pkgdown' template that gives the CTTIR family of R packages a shared visual identity: a single purple accent, monospace code styling, light and dark colour modes, and consistent navbar, hex, and footer treatment. It is not intended for general use outside the CTTIR suite.
+Provides a custom 'pkgdown' template that gives the Computational Trauma and Tissue Injury Research (CTTIR) family of R packages a shared visual identity: a single blue accent, monospace code styling, light and dark colour modes, and consistent navbar, hex, and footer treatment. It is not intended for general use outside the CTTIR suite.
 }
 \seealso{
 Useful links:
@@ -20,11 +20,18 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de}
+\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
 
 Authors:
 \itemize{
-  \item R. Heller \email{raban.heller@uni-ulm.de}
+  \item R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+}
+
+Other contributors:
+\itemize{
+  \item The Bootstrap Authors (Colour mode script adapted in inst/pkgdown/BS5/assets/lightswitch.js) [copyright holder]
+  \item bslib authors (pkgdown updates to inst/pkgdown/BS5/assets/lightswitch.js) [copyright holder]
+  \item pkgdown authors (Templates adapted in inst/pkgdown/BS5/templates/navbar.html and footer.html) [copyright holder]
 }
 
 }
