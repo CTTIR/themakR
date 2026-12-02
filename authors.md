@@ -3,7 +3,6 @@
 ## Authors
 
 - **R. Heller**. Author, maintainer, copyright holder.
-  
 
 - **The Bootstrap Authors**. Copyright holder.  
   Colour mode script adapted in inst/pkgdown/BS5/assets/lightswitch.js
