@@ -2,7 +2,8 @@ Package: themakR
 Title: 'pkgdown' Theme for the CTTIR Package Suite
 Version: 0.2.0
 Authors@R: c(
-    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph")),
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"),
+      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin")),
     person("Philipp", "Hube", role = "aut"),
     person("Marco", "Mannes", role = "aut"),
     person("The Bootstrap Authors", role = "cph",
