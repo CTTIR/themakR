@@ -2,8 +2,9 @@ Package: themakR
 Title: 'pkgdown' Theme for the CTTIR Package Suite
 Version: 0.2.0
 Authors@R: c(
-    person("R.", "Heller", email = "raban.heller@uni-ulm.de",
-           role = c("aut", "cre", "cph")),
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph")),
+    person("Philipp", "Hube", role = "aut"),
+    person("Marco", "Mannes", role = "aut"),
     person("The Bootstrap Authors", role = "cph",
            comment = "Colour mode script adapted in inst/pkgdown/BS5/assets/lightswitch.js"),
     person("bslib authors", role = "cph",

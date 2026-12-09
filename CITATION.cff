@@ -8,6 +8,10 @@ date-released: '2026-11-10'
 authors:
 - family-names: Heller
   given-names: R.
+- family-names: Hube
+  given-names: Philipp
+- family-names: Mannes
+  given-names: Marco
 repository-code: https://github.com/CTTIR/themakR
 license: MIT
 identifiers:
