@@ -3,8 +3,7 @@
 ## Authors
 
 - **R. Heller**. Author, maintainer, copyright holder.  
-  Ulm University; Technische Universität Berlin; Charité –
-  Universitätsmedizin Berlin
+  Ulm University
 
 - **The Bootstrap Authors**. Copyright holder.  
   Colour mode script adapted in inst/pkgdown/BS5/assets/lightswitch.js
