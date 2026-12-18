@@ -224,3 +224,70 @@ blockquote {
 .page-header:has(img.logo) ~ .cttir-vignette-logo {
   display: none;
 }
+/* Keep the glyph, label and caret in separate boxes at every font size. */
+.navbar #dropdown-lightswitch,
+.navbar [aria-labelledby="dropdown-lightswitch"] .dropdown-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: .625rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.navbar #dropdown-lightswitch {
+  justify-content: center;
+  column-gap: .35rem;
+}
+.navbar #dropdown-lightswitch::after { margin-left: 0; }
+.navbar [aria-labelledby="dropdown-lightswitch"] { min-width: 10.5rem; }
+.navbar [aria-labelledby="dropdown-lightswitch"] button.active {
+  background: #155eab;
+  color: #fff;
+  font-weight: 600;
+}
+.navbar [aria-labelledby="dropdown-lightswitch"] button.active::after {
+  content: "✓";
+  margin-left: auto;
+}
+.navbar [aria-labelledby="dropdown-lightswitch"] span,
+.navbar #dropdown-lightswitch span {
+  position: static;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: inherit;
+  opacity: 1;
+  margin: 0;
+}
+.navbar .themakr-mode svg { display: block; width: 100%; height: 100%; }
+.navbar #dropdown-lightswitch:focus-visible,
+.navbar [data-bs-theme-value]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+@media (max-width: 991.98px) {
+  .navbar #navbar {
+    max-height: calc(100dvh - var(--themakr-navbar-offset));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-inline: 0 !important;
+  }
+  .navbar .navbar-nav .nav-link { min-height: 2.75rem; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar .nav-text { display: none; }
+  .navbar #navbar .form-control { max-width: 9rem; }
+}
+
+// Long method names in reference lists should wrap before the viewport edge.
+@media (max-width: 575.98px) {
+  main :not(pre) > code, main :not(pre) > code a {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    word-break: normal;
+  }
+}

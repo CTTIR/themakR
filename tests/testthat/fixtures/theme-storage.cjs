@@ -25,7 +25,8 @@ for (const failure of ['none', 'missing', 'access', 'read', 'write', 'invalid'])
   let stored = failure === 'invalid' ? 'unknown-theme' : 'dark';
   const context = {
     document: { documentElement: root,
-      querySelectorAll() { return buttons; }, querySelector() { return switcher; } },
+      addEventListener(name, callback) { events['document-' + name] = callback; },
+      querySelectorAll() { return buttons; }, querySelector(selector) { return selector === "#navbar" ? null : switcher; } },
     window: { matchMedia() { return media; }, addEventListener(name, callback) { events[name] = callback; } }
   };
   if (failure === 'access') {
@@ -37,9 +38,13 @@ for (const failure of ['none', 'missing', 'access', 'read', 'write', 'invalid'])
     };
   }
   vm.runInNewContext(script, context, { filename: process.argv[2] });
+  // The head script also runs on pages without a navbar.
+  events['document-DOMContentLoaded']();
   events.DOMContentLoaded();
   assert.equal(root.attributes['data-bs-theme'], 'dark', `${failure}: initial preference`);
-  assert.equal(switcher.attributes['aria-label'], 'dark', `${failure}: initial label`);
+  const initial = ['none', 'write'].includes(failure) ? 'dark' : 'auto';
+  assert.equal(buttons[initial === 'dark' ? 1 : 2].attributes['aria-pressed'], 'true');
+  assert.equal(switcher.attributes['aria-label'], initial, `${failure}: initial label`);
   buttons[0].click();
   assert.equal(root.attributes['data-bs-theme'], 'light', `${failure}: explicit light`);
   assert.equal(switcher.attributes['aria-label'], 'light', `${failure}: updated label`);

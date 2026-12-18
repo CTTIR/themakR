@@ -52,8 +52,8 @@ knitr::opts_chunk$set(
 has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
 ```
 
-This page renders one of every styled element so the theme can be checked
-visually in both light and dark mode. Use the toggle at the top right.
+Each styled element is shown once to allow visual comparison of the theme in
+light and dark mode. Use the toggle at the top right.
 
 ## Heading level two
 
