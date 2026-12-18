@@ -11,9 +11,8 @@ MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.or
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-This page renders one of every styled element so the theme can be
-checked visually in both light and dark mode. Use the toggle at the top
-right.
+Each styled element is shown once to allow visual comparison of the
+theme in light and dark mode. Use the toggle at the top right.
 
 ## Heading level two
 

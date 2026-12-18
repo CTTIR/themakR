@@ -110,17 +110,20 @@
 <!-- cttir-vignette-logo: end -->
 <!-- badges: start -->
 <p><a href="https://github.com/CTTIR/themakR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/CTTIR/themakR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://cttir.github.io/themakR/"><img src="https://github.com/CTTIR/themakR/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://app.codecov.io/gh/CTTIR/themakR?branch=main" class="external-link"><img src="https://codecov.io/gh/CTTIR/themakR/branch/main/graph/badge.svg" alt="Codecov test coverage"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="License: MIT"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <!-- badges: end --></p>
-<p>themakR is the pkgdown template for the CTTIR package suite. It gives
-every package the same look — the Hugo Coder palette used on <a href="https://cttir.github.io/website/" class="external-link">the suite site</a> with light
-and dark modes, Inter body text, JetBrains Mono code, a light/dark/auto
-toggle, the hex top-left in the navbar, the rotemplate-style navigation
-and sidebar, and a shared suite footer — with two lines of
-configuration. This vignette is the complete adoption guide.</p>
+<p>themakR is the pkgdown template for the CTTIR package suite. It
+provides a consistent appearance across packages — the Hugo Coder
+palette used on <a href="https://cttir.github.io/website/" class="external-link">the suite
+site</a> with light and dark modes, Inter body text, JetBrains Mono
+code, a light/dark/auto toggle, the hex top-left in the navbar, the
+rotemplate-style navigation and sidebar, and a shared suite footer —
+with two lines of configuration. The complete configuration procedure is
+described below.</p>
 <div class="section level2">
 <h2 id="declare-the-website-dependency">1. Declare the website dependency<a class="anchor" aria-label="anchor" href="#declare-the-website-dependency"></a>
 </h2>
-<p>Add this line to your package’s <code>DESCRIPTION</code>, so the
-pkgdown GitHub Action installs themakR before building your site:</p>
+<p>Add the following line to the package <code>DESCRIPTION</code> so
+that the pkgdown GitHub Action installs themakR before building the
+site:</p>
 <pre><code><span><span class="va">Config</span><span class="op">/</span><span class="va">Needs</span><span class="op">/</span><span class="va">website</span><span class="op">:</span> <span class="va">CTTIR</span><span class="op">/</span><span class="va">themakR</span></span></code></pre>
 </div>
 <div class="section level2">
@@ -157,7 +160,7 @@ is preserved at both desktop and mobile navbar sizes.</p>
 <h3 id="named-readme-lockups">Named README lockups<a class="anchor" aria-label="anchor" href="#named-readme-lockups"></a>
 </h3>
 <p>Use the named light/dark hexes in repository README files, vignettes,
-package overview pages and figures. In v5, the package name sits inside
+package overview pages and figures. In v5, the package name is placed in
 the lower part of the hex, below the scientific artwork. The
 <code>logo-with-name</code> filename identifies this named variant; an
 extra name caption is not needed. For example, after copying the
@@ -251,8 +254,8 @@ cleanly through <code><a href="https://rdrr.io/r/utils/citation.html" class="ext
 <code>Authors@R</code>, ideally with ORCID →
 <strong>Developers</strong></label></li>
 </ul>
-<p>A missing file simply hides its section — that is expected, not a
-bug. The R-universe section is shared config and always renders; if your
+<p>If a file is missing, the corresponding section is hidden by design.
+The R-universe section is shared config and always renders; if your
 package should not point there, drop it in your own
 <code>_pkgdown.yml</code>:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">home</span><span class="kw">:</span></span>
@@ -282,8 +285,8 @@ to the navbar structure in <em>your</em> <code>_pkgdown.yml</code>:</p>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="at">  </span><span class="fu">structure</span><span class="kw">:</span></span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="at">    </span><span class="fu">left</span><span class="kw">:</span><span class="at">  </span><span class="kw">[]</span></span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="at">    </span><span class="fu">right</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">search</span><span class="kw">,</span><span class="at"> intro</span><span class="kw">,</span><span class="at"> reference</span><span class="kw">,</span><span class="at"> articles</span><span class="kw">,</span><span class="at"> news</span><span class="kw">,</span><span class="at"> github</span><span class="kw">,</span><span class="at"> lightswitch</span><span class="kw">]</span></span></code></pre></div>
-<p>themakR’s own site carries this override for the guide you are
-reading. Linking the vignette from the README works as well.</p>
+<p>The themakR site uses this override for the present guide. Linking
+the vignette from the README works as well.</p>
 </div>
 <div class="section level2">
 <h2 id="per-package-accent-override">Per-package accent override<a class="anchor" aria-label="anchor" href="#per-package-accent-override"></a>

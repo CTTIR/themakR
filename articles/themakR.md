@@ -11,18 +11,18 @@ MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.or
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-themakR is the pkgdown template for the CTTIR package suite. It gives
-every package the same look — the Hugo Coder palette used on [the suite
-site](https://cttir.github.io/website/) with light and dark modes, Inter
-body text, JetBrains Mono code, a light/dark/auto toggle, the hex
-top-left in the navbar, the rotemplate-style navigation and sidebar, and
-a shared suite footer — with two lines of configuration. This vignette
-is the complete adoption guide.
+themakR is the pkgdown template for the CTTIR package suite. It provides
+a consistent appearance across packages — the Hugo Coder palette used on
+[the suite site](https://cttir.github.io/website/) with light and dark
+modes, Inter body text, JetBrains Mono code, a light/dark/auto toggle,
+the hex top-left in the navbar, the rotemplate-style navigation and
+sidebar, and a shared suite footer — with two lines of configuration.
+The complete configuration procedure is described below.
 
 ## 1. Declare the website dependency
 
-Add this line to your package’s `DESCRIPTION`, so the pkgdown GitHub
-Action installs themakR before building your site:
+Add the following line to the package `DESCRIPTION` so that the pkgdown
+GitHub Action installs themakR before building the site:
 
     Config/Needs/website: CTTIR/themakR
 
@@ -61,7 +61,7 @@ is preserved at both desktop and mobile navbar sizes.
 ### Named README lockups
 
 Use the named light/dark hexes in repository README files, vignettes,
-package overview pages and figures. In v5, the package name sits inside
+package overview pages and figures. In v5, the package name is placed in
 the lower part of the hex, below the scientific artwork. The
 `logo-with-name` filename identifies this named variant; an extra name
 caption is not needed. For example, after copying the corresponding
@@ -157,9 +157,9 @@ only appears when its source material exists, so check:
 
 `aut`/`cre` in `Authors@R`, ideally with ORCID → **Developers**
 
-A missing file simply hides its section — that is expected, not a bug.
-The R-universe section is shared config and always renders; if your
-package should not point there, drop it in your own `_pkgdown.yml`:
+If a file is missing, the corresponding section is hidden by design. The
+R-universe section is shared config and always renders; if your package
+should not point there, drop it in your own `_pkgdown.yml`:
 
 ``` yaml
 home:
@@ -195,8 +195,8 @@ navbar:
     right: [search, intro, reference, articles, news, github, lightswitch]
 ```
 
-themakR’s own site carries this override for the guide you are reading.
-Linking the vignette from the README works as well.
+The themakR site uses this override for the present guide. Linking the
+vignette from the README works as well.
 
 ## Per-package accent override
 
