@@ -1,5 +1,10 @@
 # themakR 0.2.0
 
+* The light/dark/auto menu has a new "Greyscale" entry with a tick of its
+  own. When it is ticked, the whole page is shown in grey with raised
+  contrast, in every colour mode. Browsers remember the choice for all sites
+  of the same address, so it carries over between the package sites of the
+  suite.
 * Linked inline code (a Markdown link around code in backticks) keeps the link
   colour again. The inline code rule of the shared stylesheet had overridden
   pkgdown's own rule, so such links were drawn in the body colour on every

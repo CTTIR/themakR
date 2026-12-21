@@ -34,6 +34,7 @@ test_that("the template overrides add only the documented pieces", {
 
   expect_length(grep("class=\"themakr-navbar-logo\"", navbar, fixed = TRUE), 1L)
   expect_length(grep("themakr-brand.js\" defer", navbar, fixed = TRUE), 1L)
+  expect_length(grep("themakr-greyscale.js\"", navbar, fixed = TRUE), 1L)
   expect_length(grep("themakr-footer-suite", footer, fixed = TRUE), 1L)
   # The navbar logo is decorative: the site title beside it names the link.
   expect_match(navbar[grep("themakr-navbar-logo", navbar)], "alt=\"\"",

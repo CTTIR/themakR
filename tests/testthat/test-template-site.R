@@ -56,7 +56,8 @@ test_that("the template scripts replace pkgdown's defaults in a built site", {
   }
   built <- function(name) file.path(site$pkg$dst_path, name)
 
-  for (name in c("lightswitch.js", "themakr-brand.js")) {
+  assets <- c("lightswitch.js", "themakr-brand.js", "themakr-greyscale.js")
+  for (name in assets) {
     expect_true(file.exists(built(name)), info = name)
     expect_identical(
       unname(tools::md5sum(built(name))),
@@ -205,6 +206,7 @@ test_that("the navbar carries the logo, its dark alias and the light switch", {
     "data-cttir-dark-src=\"reference/figures/logo-dark.svg\">demoPkg</a>"
   ))
   expect_found(home, "<script src=\"themakr-brand.js\" defer>")
+  expect_found(home, "<script src=\"themakr-greyscale.js\">")
   expect_found(home, "<script src=\"lightswitch.js\">")
   expect_found(home, "id=\"dropdown-lightswitch\"")
   for (mode in c("light", "dark", "auto")) {
@@ -229,6 +231,7 @@ test_that("pages below the site root resolve the shared assets", {
     news, "data-cttir-dark-src=\"../reference/figures/logo-dark.svg\""
   )
   expect_found(news, "<script src=\"../themakr-brand.js\" defer>")
+  expect_found(news, "<script src=\"../themakr-greyscale.js\">")
   expect_found(news, "<script src=\"../lightswitch.js\">")
 })
 
