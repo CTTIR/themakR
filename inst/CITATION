@@ -3,7 +3,7 @@ citHeader("To cite themakR in publications use:")
 bibentry(
   bibtype = "Manual",
   title   = "themakR: pkgdown Theme for the CTTIR Package Suite",
-  author  = person("R.", "Heller"),
+  author  = person("R.", "Heller", comment = c(ORCID = "0000-0001-8006-9742")),
   year    = "2026",
   note    = paste("R package version", meta$Version),
   url     = "https://cttir.github.io/themakR/"
